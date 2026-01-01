@@ -3,4 +3,6 @@ def humanize(n):
 
 
 def summarize(tasks):
+    if not tasks:
+        return "no tasks"
     return humanize(len(tasks))
