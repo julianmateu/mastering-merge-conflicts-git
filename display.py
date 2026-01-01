@@ -1,6 +1,7 @@
 def format_task(task):
     status = "[x]" if task.done else "[ ]"
-    return f"  {status} [{task.id}] {task.title}"
+    due = f"  (due: {task.due_date})" if getattr(task, "due_date", None) else ""
+    return f"  {status} [{task.id}] {task.title}{due}"
 
 
 def format_task_list(tasks):
@@ -8,7 +9,8 @@ def format_task_list(tasks):
         return "No tasks yet. Add one with: python main.py add \"Task title\""
     total = len(tasks)
     pending = sum(1 for t in tasks if not t.done)
-    lines = [f"Tasks: {total} total, {pending} pending"]
+    overdue = sum(1 for t in tasks if not t.done and getattr(t, "due_date", None))
+    lines = [f"Tasks: {total} total, {pending} pending ({overdue} with due dates)"]
     lines.append("-" * 40)
     for task in tasks:
         lines.append(format_task(task))
@@ -16,7 +18,9 @@ def format_task_list(tasks):
 
 
 def format_added(task):
-    return f"Added [{task.id}]: {task.title}"
+    due = getattr(task, "due_date", None)
+    due_msg = f", due {due}" if due else ""
+    return f"Added [{task.id}]{due_msg}: {task.title}"
 
 
 def format_completed(task):
