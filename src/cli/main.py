@@ -1,8 +1,8 @@
 import argparse
 import sys
 
-from tasks import TaskStore
-from commands import cmd_list, cmd_add, cmd_done, cmd_delete
+from src.models.tasks import TaskStore
+from src.cli.commands import cmd_list, cmd_add, cmd_done, cmd_delete
 
 
 def build_parser():

@@ -1,5 +1,5 @@
-from tasks import TaskStore
-from display import (
+from src.models.tasks import TaskStore
+from src.ui.display import (
     format_task_list,
     format_added,
     format_completed,
