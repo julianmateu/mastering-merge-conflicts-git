@@ -1,13 +1,16 @@
 import json
 from datetime import datetime
 
+PRIORITIES = ("low", "normal", "high")
+
 
 class Task:
-    def __init__(self, id, title, done=False, created_at=None):
+    def __init__(self, id, title, done=False, created_at=None, priority="normal"):
         self.id = id
         self.title = title
         self.done = done
         self.created_at = created_at or datetime.now().isoformat()
+        self.priority = priority
 
     def to_dict(self):
         return {
@@ -15,6 +18,7 @@ class Task:
             "title": self.title,
             "done": self.done,
             "created_at": self.created_at,
+            "priority": self.priority,
         }
 
     @classmethod
@@ -28,8 +32,10 @@ class TaskStore:
         self._tasks = []
         self._load()
 
-    def add_task(self, title):
-        task = Task(self._next_id(), title)
+    def create_task(self, title, priority="normal"):
+        if priority not in PRIORITIES:
+            raise ValueError(f"Priority must be one of: {', '.join(PRIORITIES)}")
+        task = Task(self._next_id(), title, priority=priority)
         self._tasks.append(task)
         self._save()
         return task

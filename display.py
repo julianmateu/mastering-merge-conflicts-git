@@ -1,6 +1,10 @@
+PRIORITY_TAG = {"low": "LOW ", "normal": "    ", "high": "HIGH"}
+
+
 def format_task(task):
     status = "[x]" if task.done else "[ ]"
-    return f"  {status} [{task.id}] {task.title}"
+    tag = PRIORITY_TAG.get(getattr(task, "priority", "normal"), "    ")
+    return f"  {status} [{tag}] [{task.id}] {task.title}"
 
 
 def format_task_list(tasks):
@@ -16,7 +20,9 @@ def format_task_list(tasks):
 
 
 def format_added(task):
-    return f"Added [{task.id}]: {task.title}"
+    priority = getattr(task, "priority", "normal")
+    tag = f" (priority: {priority})" if priority != "normal" else ""
+    return f"Added [{task.id}]{tag}: {task.title}"
 
 
 def format_completed(task):

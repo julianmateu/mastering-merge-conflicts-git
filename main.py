@@ -16,6 +16,10 @@ def build_parser():
 
     p_add = sub.add_parser("add", help="Add a new task")
     p_add.add_argument("title", help='Task title (quote it: "Buy milk")')
+    p_add.add_argument(
+        "--priority", default="normal",
+        help="Task priority: low, normal, or high (default: normal)"
+    )
 
     p_done = sub.add_parser("done", help="Mark a task as complete")
     p_done.add_argument("id", help="Task ID (shown in brackets)")
@@ -39,7 +43,7 @@ def main():
     if args.command == "list":
         cmd_list(store)
     elif args.command == "add":
-        cmd_add(store, args.title)
+        cmd_add(store, args.title, priority=args.priority)
     elif args.command == "done":
         cmd_done(store, args.id)
     elif args.command == "delete":
