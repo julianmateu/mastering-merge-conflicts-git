@@ -1,5 +1,5 @@
 def format_task(task):
-    status = "[x]" if task.done else "[ ]"
+    status = "DONE" if task.done else "TODO"
     return f"  {status} [{task.id}] {task.title}"
 
 
