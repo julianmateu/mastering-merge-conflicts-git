@@ -1,6 +1,6 @@
 def format_task(task):
     status = "✓ " if task.done else "○ "
-    return f"  {status}[{task.id}] {task.title}"
+    return f"  » {status}[{task.id}] {task.title}"
 
 
 def format_task_list(tasks):
