@@ -12,8 +12,8 @@ def cmd_list(store: TaskStore) -> None:
     print(format_task_list(store.get_all()))
 
 
-def cmd_add(store: TaskStore, title: str) -> None:
-    task = store.add_task(title)
+def cmd_add(store: TaskStore, title: str, due_date: str = None) -> None:
+    task = store.add_task(title, due_date=due_date)
     print(format_added(task))
 
 
