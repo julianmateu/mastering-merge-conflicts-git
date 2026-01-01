@@ -9,6 +9,7 @@ from display import (
 
 
 def cmd_list(store: TaskStore) -> None:
+    """Print every task in the store."""
     print(format_task_list(store.get_all()))
 
 
