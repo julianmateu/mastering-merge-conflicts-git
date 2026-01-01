@@ -3,11 +3,12 @@ from datetime import datetime
 
 
 class Task:
-    def __init__(self, id, title, done=False, created_at=None):
+    def __init__(self, id, title, done=False, created_at=None, due_date=None):
         self.id = id
         self.title = title
         self.done = done
         self.created_at = created_at or datetime.now().isoformat()
+        self.due_date = due_date
 
     def to_dict(self):
         return {
@@ -15,6 +16,7 @@ class Task:
             "title": self.title,
             "done": self.done,
             "created_at": self.created_at,
+            "due_date": self.due_date,
         }
 
     @classmethod
@@ -28,8 +30,8 @@ class TaskStore:
         self._tasks = []
         self._load()
 
-    def add_task(self, title):
-        task = Task(self._next_id(), title)
+    def add_task(self, title, due_date=None):
+        task = Task(self._next_id(), title, due_date=due_date)
         self._tasks.append(task)
         self._save()
         return task
